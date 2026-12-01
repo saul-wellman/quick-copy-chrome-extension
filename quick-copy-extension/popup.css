@@ -1,0 +1,58 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  width: 370px;
+  min-height: 300px;
+  background: #f6f7fb;
+  color: #202536;
+  font: 14px/1.45 Arial, sans-serif;
+}
+.app { padding: 18px; }
+header { display: flex; align-items: center; gap: 11px; margin-bottom: 18px; }
+.logo {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: grid; place-items: center; background: #243b75;
+  color: white; font-weight: 800; letter-spacing: -.5px;
+}
+h1 { margin: 0; font-size: 19px; }
+.subtitle { margin: 2px 0 0; color: #737b8d; font-size: 12px; }
+.add-section, .saved-section {
+  background: white; border: 1px solid #e5e8f0;
+  border-radius: 12px; padding: 13px; margin-bottom: 14px;
+}
+label { display: block; font-weight: 700; margin-bottom: 7px; font-size: 12px; }
+textarea, .search {
+  width: 100%; border: 1px solid #d9deea; border-radius: 8px;
+  padding: 9px 10px; color: #202536; background: #fff;
+  font: inherit; outline: none;
+}
+textarea { resize: vertical; min-height: 65px; }
+textarea:focus, .search:focus { border-color: #526fbd; box-shadow: 0 0 0 2px #526fbd20; }
+.save-btn {
+  margin-top: 9px; width: 100%; border: 0; border-radius: 8px;
+  padding: 9px; background: #243b75; color: white;
+  font-weight: 700; cursor: pointer;
+}
+.save-btn:hover { background: #304d91; }
+.message { min-height: 14px; margin: 6px 0 0; color: #27804d; font-size: 11px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+h2 { font-size: 14px; margin: 0; }
+.count { border-radius: 20px; padding: 2px 8px; background: #edf1fb; color: #344d8c; font-size: 11px; }
+.search { margin-bottom: 9px; font-size: 12px; }
+.items { display: flex; flex-direction: column; gap: 8px; max-height: 290px; overflow-y: auto; }
+.item {
+  display: flex; align-items: center; gap: 8px; padding: 9px;
+  border: 1px solid #e8ebf2; border-radius: 9px; background: #fff;
+}
+.item-text { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+.copy-btn, .delete-btn {
+  flex: 0 0 auto; border: 0; border-radius: 7px; cursor: pointer;
+  padding: 7px 9px; font-size: 11px; font-weight: 700;
+}
+.copy-btn { background: #eaf0ff; color: #243b75; }
+.copy-btn:hover { background: #dce6ff; }
+.copy-btn.copied { background: #e5f6eb; color: #207443; }
+.delete-btn { padding: 7px; background: #f4f5f8; color: #7b8190; }
+.delete-btn:hover { background: #ffeded; color: #b33a3a; }
+.empty { color: #858c9b; text-align: center; font-size: 12px; padding: 14px 5px; }
+footer { text-align: center; color: #9298a6; font-size: 10px; padding: 1px 0 3px; }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Copy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="logo">QC</div>
+      <div>
+        <h1>Quick Copy</h1>
+        <p class="subtitle">Your frequently used text, one click away.</p>
+      </div>
+    </header>
+
+    <section class="add-section">
+      <label for="newText">Add a word, phrase, or sentence</label>
+      <textarea id="newText" rows="3" placeholder="Type or paste something you use often…"></textarea>
+      <button id="saveBtn" class="save-btn">＋ Save text</button>
+      <p id="message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="saved-section">
+      <div class="section-heading">
+        <h2>Saved text</h2>
+        <span id="count" class="count">0</span>
+      </div>
+      <input id="search" class="search" type="search" placeholder="Search saved text…">
+      <div id="items" class="items"></div>
+      <p id="empty" class="empty">No saved text yet. Add your first phrase above.</p>
+    </section>
+    <footer>Saved only in this Chrome browser.</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
