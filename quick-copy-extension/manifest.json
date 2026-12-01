@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Quick Copy – Saved Phrases",
-  "version": "1.0.0",
-  "description": "Save frequently used words, phrases, and sentences, then copy them with one click.",
+  "version": "3.0.0",
+  "description": "Save frequently used text and named links, then copy or open them with one click.",
   "permissions": ["storage"],
   "action": {
     "default_title": "Quick Copy",

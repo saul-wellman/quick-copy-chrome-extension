@@ -1,6 +1,6 @@
 # Quick Copy – Saved Phrases & Links
 
-A compact Google Chrome extension for keeping frequently used text and named website links close at hand.
+A lightweight Google Chrome extension for keeping frequently used text and named website links close at hand.
 
 ## Features
 
@@ -10,9 +10,9 @@ A compact Google Chrome extension for keeping frequently used text and named web
 - **Open** a saved website or **Copy URL** with one click.
 - Search across saved text, link names, and URLs.
 - Delete saved items.
-- Three-column saved-item layout in a larger popup to reduce scrolling.
+- **Five-column grid with 25 saved items visible at once** in the standard popup layout; additional items are available by scrolling.
 - Stores data locally in the Chrome profile using `chrome.storage.local`.
-- Existing text entries from version 1 are retained when upgrading.
+- Existing saved items from earlier versions are retained when upgrading.
 
 ## Install or update locally (Developer Mode)
 
@@ -41,6 +41,10 @@ A compact Google Chrome extension for keeping frequently used text and named web
 5. Use **Open** to visit the website or **Copy URL** to copy its address.
 
 Use the search field to find either saved text or links. The delete button removes an item from your saved list.
+
+## Layout
+
+The extension popup is designed for an 800 × 600 px Chrome popup. It displays saved items in five columns, with five rows (25 cards) visible before the saved-items area scrolls. Longer text is visually clamped in the card but the full original text is copied when **Copy** is clicked.
 
 ## Project structure
 
