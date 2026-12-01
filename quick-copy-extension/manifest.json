@@ -1,11 +1,13 @@
 {
   "manifest_version": 3,
-  "name": "Quick Copy – Saved Phrases",
-  "version": "3.0.0",
-  "description": "Save frequently used text and named links, then copy or open them with one click.",
+  "name": "Quick Copy – Saved Phrases & Links",
+  "version": "4.0.0",
+  "description": "Organize frequently used text and website links into projects, then copy or open them quickly.",
   "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
-    "default_title": "Quick Copy",
-    "default_popup": "popup.html"
+    "default_title": "Open Quick Copy"
   }
 }

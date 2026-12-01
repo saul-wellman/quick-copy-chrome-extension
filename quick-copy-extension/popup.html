@@ -12,54 +12,79 @@
       <div class="logo" aria-hidden="true">QC</div>
       <div class="header-copy">
         <h1>Quick Copy</h1>
-        <p class="subtitle">Your frequently used text and links, one click away.</p>
+        <p class="subtitle">Your frequently used text and links, organised by project.</p>
       </div>
-      <div class="header-note">Saved locally in Chrome</div>
+      <div class="header-note">Saved locally in this Chrome profile</div>
     </header>
 
-    <section class="add-section" aria-label="Add saved item">
+    <section class="project-section" aria-label="Project management">
+      <div class="project-toolbar">
+        <div class="project-select-wrap">
+          <label for="projectSelect">Current project</label>
+          <select id="projectSelect" aria-label="Select project"></select>
+        </div>
+        <button id="addProjectBtn" class="secondary-btn add-project-btn" type="button">＋ Add project</button>
+        <button id="deleteProjectBtn" class="danger-outline-btn" type="button" title="Delete the current project and all its items">Delete project</button>
+        <span id="projectCount" class="project-count"></span>
+      </div>
+      <form id="projectForm" class="project-form" hidden>
+        <div class="project-name-field">
+          <label for="projectName">New project name</label>
+          <input id="projectName" type="text" maxlength="40" placeholder="e.g. Audiobook – The Idiot" autocomplete="off">
+        </div>
+        <button class="primary-btn" type="submit">Create project</button>
+        <button id="cancelProjectBtn" class="secondary-btn" type="button">Cancel</button>
+      </form>
+    </section>
+
+    <section class="add-section" aria-label="Add an item to the current project">
       <div class="add-topline">
-        <div class="mode-tabs" role="tablist" aria-label="What would you like to save?">
+        <div>
+          <h2>Add to <span id="activeProjectName">General</span></h2>
+          <p class="section-hint">Keep each project's text and links separate.</p>
+        </div>
+        <div class="mode-tabs" role="tablist" aria-label="Choose what to save">
           <button id="textModeBtn" class="mode-tab active" type="button" role="tab" aria-selected="true" aria-controls="textForm">＋ Text</button>
           <button id="linkModeBtn" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="linkForm">↗ Link</button>
         </div>
-        <p id="message" class="message" aria-live="polite"></p>
       </div>
+      <p id="message" class="message" aria-live="polite"></p>
 
       <form id="textForm" class="entry-form text-form" role="tabpanel">
         <div class="field-grow">
           <label for="newText">Word, phrase, or sentence</label>
-          <textarea id="newText" rows="2" placeholder="Type or paste something you use often…"></textarea>
+          <textarea id="newText" rows="2" placeholder="Type or paste text you use frequently…"></textarea>
         </div>
-        <button id="saveTextBtn" class="save-btn" type="submit">Save text</button>
+        <button class="primary-btn save-btn" type="submit">Save text</button>
       </form>
 
       <form id="linkForm" class="entry-form link-form" role="tabpanel" hidden>
-        <div class="field-grow">
+        <div class="field-grow link-name-field">
           <label for="linkName">Link name</label>
           <input id="linkName" type="text" maxlength="100" placeholder="e.g. CAMB.AI Portal" autocomplete="off">
         </div>
-        <div class="field-grow url-field">
+        <div class="field-grow link-url-field">
           <label for="linkUrl">Website URL</label>
           <input id="linkUrl" type="url" placeholder="https://example.com" autocomplete="url">
         </div>
-        <button id="saveLinkBtn" class="save-btn" type="submit">Save link</button>
+        <button class="primary-btn save-btn" type="submit">Save link</button>
       </form>
     </section>
 
-    <section class="saved-section" aria-label="Saved items">
+    <section class="saved-section" aria-label="Items saved in the selected project">
       <div class="section-heading">
         <div class="heading-title">
-          <h2>Saved items</h2>
-          <span id="count" class="count">0</span>
+          <h2>Project items</h2>
+          <span id="count" class="count">0 items</span>
+          <span class="grid-hint">First 25 items stay visible · scroll for more</span>
         </div>
-        <input id="search" class="search" type="search" placeholder="Search saved text and links…" aria-label="Search saved items">
+        <input id="search" class="search" type="search" placeholder="Search this project…" aria-label="Search items in current project">
       </div>
       <div id="items" class="items"></div>
-      <p id="empty" class="empty">No saved items yet. Add your first text or link above.</p>
+      <p id="empty" class="empty">This project is empty. Add your first text or link above.</p>
     </section>
 
-    <footer>Tip: use Ctrl + Enter to save text · Your saved items stay in this Chrome profile.</footer>
+    <footer>Tip: Ctrl + Enter saves text · Each project has its own saved texts and links.</footer>
   </main>
   <script src="popup.js"></script>
 </body>
