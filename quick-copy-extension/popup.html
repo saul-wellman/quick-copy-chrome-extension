@@ -8,31 +8,58 @@
 </head>
 <body>
   <main class="app">
-    <header>
-      <div class="logo">QC</div>
-      <div>
+    <header class="app-header">
+      <div class="logo" aria-hidden="true">QC</div>
+      <div class="header-copy">
         <h1>Quick Copy</h1>
-        <p class="subtitle">Your frequently used text, one click away.</p>
+        <p class="subtitle">Your frequently used text and links, one click away.</p>
       </div>
+      <div class="header-note">Saved locally in Chrome</div>
     </header>
 
-    <section class="add-section">
-      <label for="newText">Add a word, phrase, or sentence</label>
-      <textarea id="newText" rows="3" placeholder="Type or paste something you use often…"></textarea>
-      <button id="saveBtn" class="save-btn">＋ Save text</button>
-      <p id="message" class="message" aria-live="polite"></p>
+    <section class="add-section" aria-label="Add saved item">
+      <div class="add-topline">
+        <div class="mode-tabs" role="tablist" aria-label="What would you like to save?">
+          <button id="textModeBtn" class="mode-tab active" type="button" role="tab" aria-selected="true" aria-controls="textForm">＋ Text</button>
+          <button id="linkModeBtn" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="linkForm">↗ Link</button>
+        </div>
+        <p id="message" class="message" aria-live="polite"></p>
+      </div>
+
+      <form id="textForm" class="entry-form text-form" role="tabpanel">
+        <div class="field-grow">
+          <label for="newText">Word, phrase, or sentence</label>
+          <textarea id="newText" rows="2" placeholder="Type or paste something you use often…"></textarea>
+        </div>
+        <button id="saveTextBtn" class="save-btn" type="submit">Save text</button>
+      </form>
+
+      <form id="linkForm" class="entry-form link-form" role="tabpanel" hidden>
+        <div class="field-grow">
+          <label for="linkName">Link name</label>
+          <input id="linkName" type="text" maxlength="100" placeholder="e.g. CAMB.AI Portal" autocomplete="off">
+        </div>
+        <div class="field-grow url-field">
+          <label for="linkUrl">Website URL</label>
+          <input id="linkUrl" type="url" placeholder="https://example.com" autocomplete="url">
+        </div>
+        <button id="saveLinkBtn" class="save-btn" type="submit">Save link</button>
+      </form>
     </section>
 
-    <section class="saved-section">
+    <section class="saved-section" aria-label="Saved items">
       <div class="section-heading">
-        <h2>Saved text</h2>
-        <span id="count" class="count">0</span>
+        <div class="heading-title">
+          <h2>Saved items</h2>
+          <span id="count" class="count">0</span>
+        </div>
+        <input id="search" class="search" type="search" placeholder="Search saved text and links…" aria-label="Search saved items">
       </div>
-      <input id="search" class="search" type="search" placeholder="Search saved text…">
       <div id="items" class="items"></div>
-      <p id="empty" class="empty">No saved text yet. Add your first phrase above.</p>
+      <p id="empty" class="empty">No saved items yet. Add your first text or link above.</p>
     </section>
-    <footer>Saved only in this Chrome browser.</footer>
+
+    <footer>Tip: use Ctrl + Enter to save text · Your saved items stay in this Chrome profile.</footer>
   </main>
   <script src="popup.js"></script>
 </body>
